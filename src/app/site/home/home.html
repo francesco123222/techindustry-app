@@ -1,0 +1,48 @@
+<main class="home-container">
+  <div class="welcome-section">
+    <h1>BEM-VINDO AO <span>TECH INDUSTRY</span></h1>
+    <p class="subtitle">Gestão de Componentes e da Indústria</p>
+  </div>
+
+  <div class="menu-grid">
+    @if (authService.hasRole('ADMIN')) {
+    <a routerLink="/status" class="menu-card">
+      <div class="icon">🖥️</div>
+      <div class="card-info">
+        <h3>Status</h3>
+        <p>Verificar integridade do servidor</p>
+      </div>
+    </a>
+  }
+
+    @if (authService.canCreateComponent()) {
+    <a routerLink="/cadastrar_componente" class="menu-card">
+      <div class="icon">➕</div>
+      <div class="card-info">
+        <h3>Cadastrar</h3>
+        <p>Registrar novo componente técnico</p>
+      </div>
+    </a>
+  }
+
+    @if (authService.hasRole('ADMIN')) {
+    <a routerLink="/lista_componentes" class="menu-card">
+      <div class="icon">📋</div>
+      <div class="card-info">
+        <h3>Lista</h3>
+        <p>Visualizar catálogo completo</p>
+      </div>
+    </a>
+  }
+
+    @if (authService.hasRole('ADMIN')) {
+    <a routerLink="/consultar_componente" class="menu-card">
+      <div class="icon">🔍</div>
+      <div class="card-info">
+        <h3>Consultar</h3>
+        <p>Busca detalhada e edição</p>
+      </div>
+    </a>
+  }
+  </div>
+</main>

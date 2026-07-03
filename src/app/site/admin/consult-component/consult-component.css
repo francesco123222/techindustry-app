@@ -1,0 +1,259 @@
+main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: #f3f4f6;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+
+  /* Configuração da Imagem */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                    url('https://plus.unsplash.com/premium_photo-1723914056630-f146ed3f35d7?q=80&w=1141&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.consult-container {
+  max-width: 800px;
+  width: 100%;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.consult-header {
+  text-align: center;
+}
+
+.consult-header h2 {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.consult-header p {
+  color: #e0e0e0;
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+/* Caixa de Pesquisa */
+.search-box {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(12px);
+  padding: 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.search-box input {
+  flex: 1;
+  padding: 14px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.search-box button {
+  padding: 0 32px;
+  background-color: #1565c0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.search-box button:hover {
+  background-color: #0d47a1;
+  transform: translateY(-1px);
+}
+
+/* Mensagens de Status */
+.info-message, .error-message {
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.info-message {
+  background-color: #f8f9fa;
+  color: #546e7a;
+}
+
+.error-message {
+  background-color: #fde8e8;
+  color: #c53030;
+  border: 1px solid #f8b4b4;
+}
+
+/* Cartão de Resultado */
+.result-card {
+  background: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: #0056b3;
+  font-size: 22px;
+}
+
+.component-id {
+  color: #90a4ae;
+  font-weight: 600;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #78909c;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.meta-info {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 24px;
+}
+
+/* Reaproveitando os seus Badges */
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.area-badge {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.type-badge {
+  background-color: #fdf2e9; /* Tom de pele harmônico */
+  color: #b05d23;
+}
+
+.description-section {
+  margin-bottom: 24px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 20px;
+}
+
+.description-text {
+  color: #37474f;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.price-section {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 20px;
+}
+
+.price-value {
+  margin: 4px 0 0 0;
+  color: #2e7d32;
+  font-size: 28px;
+}
+
+/* Edição e Exclusão */
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.btn-edit, .btn-delete {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-edit {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-edit:hover { background-color: #1b5e20; transform: translateY(-1px); }
+.btn-delete:hover { background-color: #c82333; transform: translateY(-1px); }
+
+
+/* RESPONSIVIDADE (CELULAR) */
+@media (max-width: 600px) {
+  .consult-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .search-box {
+    flex-direction: column; /* Empilha input e botão */
+    padding: 15px;
+  }
+
+  .search-box button {
+    padding: 12px 0; /* Botão ocupa a largura total e fica mais alto */
+    width: 100%;
+  }
+
+  .meta-info {
+    flex-direction: column; /* Empilha as badges de Área e Tipo */
+    gap: 12px;
+  }
+
+  .card-actions {
+    flex-direction: column; /* Botões Editar e Excluir ficam um embaixo do outro */
+  }
+
+  .btn-edit, .btn-delete {
+    width: 100%;
+    text-align: center;
+  }
+}

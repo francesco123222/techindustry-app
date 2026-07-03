@@ -1,0 +1,157 @@
+/* Remova margens globais no seu styles.css ou aqui mesmo */
+:host {
+  display: block;
+}
+
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8f9fa;
+  margin-top: -100px;
+  padding: 50px;
+
+  /* Configuração da Imagem */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                    url('https://images.unsplash.com/photo-1644818749896-3a18bf68ec4a?q=80&w=1039&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover;      /* Faz a imagem cobrir a tela toda */
+  background-position: center; /* Centraliza a imagem */
+  background-attachment: fixed; /* Efeito Parallax (opcional) */
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* TÍTULO PRINCIPAL */
+.welcome-section h1 {
+  font-size: 3rem; /* Aumentado para mais impacto */
+  color: #ffffff;  /* Branco para destacar no fundo escuro */
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.3); /* Brilho neon suave */
+}
+
+.welcome-section h1 span {
+  color: #00d4ff; /* Um azul ciano que brilha mais no fundo escuro */
+  font-weight: 800;
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* SUBTÍTULO */
+.subtitle {
+  font-size: 1.1rem;
+  color: #ffffff; /* Um cinza mais claro para leitura */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Grade de Botões/Cards */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.menu-card {
+  /* Fundo branco levemente transparente com efeito de desfoque atrás */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+
+  text-decoration: none;
+  color: #333;
+  padding: 20px 30px; /* Um pouco mais de respiro interno */
+  border-radius: 16px; /* Bordas mais arredondadas e modernas */
+
+  /* Mantido conforme solicitado: centralização total interna */
+  display: flex;
+  flex-direction: row;
+  justify-content: row;
+  align-items: center;
+  gap: 20px;
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-card:hover {
+  transform: translateY(-8px) scale(1.02); /* Movimento mais fluido */
+  background: #ffffff; /* Fica totalmente sólido no hover */
+  border-color: #00d4ff;
+  box-shadow: 0 15px 30px rgba(0, 212, 255, 0.2);
+}
+
+.icon {
+  font-size: 2.5rem; /* Ícones um pouco maiores */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1));
+}
+
+.card-info {
+  flex: 1;
+  text-align: center; /* Centraliza o texto caso tenha mais de uma linha */
+  padding-right: 60px;
+}
+
+/* TEXTOS DENTRO DOS CARDS */
+.card-info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  color: #0056b3; /* Mantendo seu azul de marca */
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.card-info p {
+  margin: 5px 0 0;
+  font-size: 0.9rem;
+  color: #222222;
+  line-height: 1.4;
+}
+
+/* Responsividade para telas pequenas (celular) */
+@media (max-width: 500px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .welcome-section h1 {
+    font-size: 2rem; /* Título menor para não quebrar em várias linhas */
+  }
+
+  .menu-card {
+    padding: 15px 20px;
+    gap: 10px;
+  }
+
+  .icon {
+    font-size: 2rem;
+    width: 40px; /* Reduz a caixinha do ícone */
+  }
+
+  .card-info {
+    padding-right: 40px; /* Ajusta a compensação matemática para o novo tamanho do ícone */
+  }
+
+  .card-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .card-info p {
+    font-size: 0.85rem;
+  }
+}

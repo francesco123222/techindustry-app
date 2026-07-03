@@ -1,0 +1,50 @@
+<main>
+
+<div class="list-container">
+  <div class="list-header">
+    <h2>Lista de Componentes</h2>
+  </div>
+
+  <div class="table-responsive">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Área</th>
+          <th>Tipo</th>
+          <th>Preço</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of componentes; track item.id) {
+          <tr>
+            <td class="id-column">{{ item.id }}</td>
+            <td class="bold-column">{{ item.nome }}</td>
+            <td><span class="badge area-badge">{{ item.areaComponent }}</span></td>
+            <td><span class="badge type-badge">{{ item.typeComponent }}</span></td>
+            <td class="price-column">{{ item.preco | currency:'BRL' }}</td>
+          </tr>
+        }
+
+        @if (carregando) {
+          <tr>
+            <td colspan="5" class="empty-row">
+              Buscando componentes no banco de dados...
+            </td>
+          </tr>
+        }
+
+        @if (!carregando && componentes.length === 0) {
+          <tr>
+            <td colspan="5" class="empty-row">
+              Nenhum componente cadastrado no sistema.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>

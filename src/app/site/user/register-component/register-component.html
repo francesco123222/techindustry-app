@@ -1,0 +1,113 @@
+<main>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="main-register">
+
+      <div class="main-title">
+        <h1>
+          <span> {{ isEdicao ? 'ATUALIZAR' : 'CADASTRAR' }}</span>
+          <span>COMPONENTE</span>
+        </h1>
+        <p>PREENCHA OS CAMPOS:</p>
+      </div>
+
+      <!-- Mensagem de bloqueio de ação para o Admin -->
+      @if (!isEdicao && authService.hasRole('ADMIN')) {
+        <div class="error" style="text-align: center; margin-bottom: 15px; font-size: 0.9rem;">
+          ⚠️ Modo de Visualização: Administradores não possuem permissão para criar novos componentes.
+        </div>
+      }
+
+      <div class="labels">
+
+        <!-- NOME -->
+        <div>
+          <label>Nome</label>
+          <input type="text" formControlName="nome" />
+
+          <div class="error" *ngIf="form.get('nome')?.touched && form.get('nome')?.invalid">
+            <span *ngIf="form.get('nome')?.errors?.['required']">O nome é obrigatório.</span>
+          </div>
+        </div>
+
+        <!-- AREA -->
+        <div>
+          <label>Área</label>
+          <select formControlName="areaComponent">
+            <option [ngValue]="null" disabled>Selecione</option>
+            <option value="ELECTRONICO">ELECTRÔNICO</option>
+            <option value="MECANICO">MECÂNICO</option>
+            <option value="ROBOTICA">ROBÓTICA</option>
+          </select>
+          <div class="error" *ngIf="form.get('areaComponent')?.touched && form.get('areaComponent')?.invalid">
+            <span *ngIf="form.get('areaComponent')?.errors?.['required']">A área do componente é obrigatória.</span>
+          </div>
+        </div>
+
+        <!-- TIPO -->
+        <div>
+          <label>Tipo</label>
+          <select formControlName="typeComponent">
+            <option [ngValue]="null" disabled>
+              {{ tiposFiltrados.length === 0 ? 'Escolha uma área primeiro' : 'Selecione' }}
+            </option>
+            @for (tipo of tiposFiltrados; track tipo) {
+              <option [value]="tipo">{{ tipo }}</option>
+            }
+          </select>
+          <div class="error" *ngIf="form.get('typeComponent')?.touched && form.get('typeComponent')?.invalid">
+            <span *ngIf="form.get('typeComponent')?.errors?.['required']">O tipo do componente é obrigatório.</span>
+          </div>
+        </div>
+
+        <!-- DESCRIÇÃO -->
+        <div>
+          <label>Descrição</label>
+          <input type="text" formControlName="descricao" />
+          <small [ngClass]="{'text-danger': form.get('descricao')?.value?.length > 150}">
+            {{ form.get('descricao')?.value?.length || 0 }} / 150 caracteres
+          </small>
+
+          <div class="error" *ngIf="form.get('descricao')?.touched && form.get('descricao')?.invalid">
+            <span *ngIf="form.get('descricao')?.errors?.['required']">A descrição do componente é obrigatória.</span>
+            <span *ngIf="form.get('descricao')?.errors?.['maxlength']">Máximo de 150 caracteres.</span>
+          </div>
+        </div>
+
+        <!-- PREÇO -->
+         <div>
+          <label>Preço</label>
+          <input type="number" formControlName="preco"/>
+
+           <div class="error" *ngIf="form.get('preco')?.touched && form.get('preco')?.invalid">
+            <span *ngIf="form.get('preco')?.errors?.['required']">O preço é obrigatório</span>
+            <span *ngIf="form.get('preco')?.errors?.['min']">O preço deve ser maior que zero.</span>
+            <span *ngIf="form.get('preco')?.errors?.['pattern']"> Use o formato 0.00</span>
+          </div>
+         </div>
+
+      </div>
+
+      <div *ngIf="successMessage" class="success">
+        {{ successMessage }}
+      </div>
+
+      <div class="button-label">
+        <button type="submit"
+        [disabled]="form.invalid || (!isEdicao && !authService.canCreateComponent()) || (isEdicao && !authService.canEditComponent())">
+          {{ isEdicao? 'Atualizar existente' : 'Cadastrar Componente' }}
+        </button>
+
+        @if (isEdicao) {
+          <button type="button" class="btn-cancel" (click)="cancelarEdicao()">
+            Cancelar
+          </button>
+        }
+      </div>
+
+    </div>
+
+  </form>
+
+</main>

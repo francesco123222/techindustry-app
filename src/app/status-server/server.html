@@ -1,0 +1,23 @@
+<div class="container-base">
+
+  <div class="container-titulo">
+    <h1>STATUS DO SERVIDOR:</h1>
+  </div>
+
+  <div class="container-lista">
+
+    @if (listData()) {
+      <div>
+        <p>Status: {{ listData()?.code_status }}</p>
+        <span>/</span>
+        <p>Mensagem: {{ listData()?.message_status }}</p>
+      </div>
+    } @else {
+      <p class="erro">
+        Servidor indisponível no momento.
+      </p>
+    }
+
+  </div>
+
+</div>

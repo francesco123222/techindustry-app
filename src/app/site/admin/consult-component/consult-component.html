@@ -1,0 +1,79 @@
+<main>
+
+<div class="consult-container">
+  <div class="consult-header">
+    <h2>Consulta de Componentes</h2>
+    <p>Digite o nome exato ou parte do nome para buscar os detalhes técnicos.</p>
+  </div>
+
+  <!-- Barra de Pesquisa -->
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="nomeBusca"
+      (keyup.enter)="buscarPorNome()"
+      placeholder="Ex: Redutor Planetário..."
+    />
+    <button (click)="buscarPorNome()">Pesquisar</button>
+  </div>
+
+  <!-- Feedback de Carregamento -->
+  @if (carregando) {
+    <div class="info-message">
+      <p>Buscando especificações técnicas no servidor...</p>
+    </div>
+  }
+
+  <!-- Feedback de Erro / Não Encontrado -->
+  @if (mensagemErro) {
+    <div class="error-message">
+      {{ mensagemErro }}
+    </div>
+  }
+
+  <!-- Exibição Completa do ComponenteResponse -->
+  @for (item of componenteEncontrado; track item.id) {
+    @if (!carregando) {
+      <div class="result-card">
+        <div class="card-header">
+          <h3>{{ item.nome }}</h3>
+          <span class="component-id">ID: #{{ item.id }}</span>
+      </div>
+
+      <div class="card-body">
+        <div class="meta-info">
+          <div>
+            <span class="label">Área de Engenharia:</span>
+            <span class="badge area-badge">{{ item.areaComponent }}</span>
+          </div>
+          <div>
+            <span class="label">Tipo de Elemento:</span>
+            <span class="badge type-badge">{{ item.typeComponent }}</span>
+          </div>
+        </div>
+
+        <div class="description-section">
+          <span class="label">Descrição Detalhada:</span>
+          <p class="description-text">{{ item.descricao }}</p>
+        </div>
+
+        <div class="price-section">
+          <span class="label">Preço Unitário:</span>
+          <h2 class="price-value">{{ item.preco | currency:'BRL' }}</h2>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-edit" (click)="editarComponente(item)">
+            Editar
+          </button>
+          <button class="btn-delete" (click)="excluirComponente(item.id)">
+            Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+}
+</div>
+
+</main>

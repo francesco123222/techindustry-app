@@ -1,0 +1,35 @@
+.container-base {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertical */
+  align-items: center;     /* horizontal */
+  height: 50vh;
+  gap: 0px;
+}
+.container-lista > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.container-lista p {
+  margin: 0;
+  font-size: 18px;
+}
+
+  /* flex-direction: column; /* um embaixo do outro */
+
+.dashboard {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  border-top: 5px solid #007bff; /* Cor de destaque */
+  min-width: 150px;
+  text-align: center;
+}
