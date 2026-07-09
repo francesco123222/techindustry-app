@@ -1,0 +1,61 @@
+<main>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <div class="main-register">
+
+    <div class="main-title">
+      <h1>
+        <span>LOGIN USUÁRIO</span>
+      </h1>
+      <p>PREENCHA OS CAMPOS:</p>
+    </div>
+
+    <div class="labels">
+
+      <div>
+        <label>Usuário</label>
+        <input type="text" formControlName="usuario"/>
+
+        <div class="error" *ngIf="form.get('usuario')?.touched && form.get('usuario')?.invalid">
+          <span *ngIf="form.get('usuario')?.errors?.['required']">O nome de usuário é obrigatório.</span>
+          <span *ngIf="form.get('usuario')?.errors?.['pattern']">O usuário não pode ser composto por apenas números.</span>
+        </div>
+      </div>
+
+      <div>
+        <label>Senha</label>
+        <input type="password" formControlName="senha" maxlength="100"/>
+
+        <div class="error" *ngIf="form.get('senha')?.touched && form.get('senha')?.invalid">
+          <span *ngIf="form.get('senha')?.errors?.['required']">A senha é obrigatória.</span>
+          <span *ngIf="form.get('senha')?.errors?.['minlength']">A sua senha deve ter pelo menos 6 caracteres.</span>
+          <span *ngIf="form.get('senha')?.errors?.['maxlength']">A sua senha deve ter no máximo 100 caracteres.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div *ngIf="successMessage" class="success">
+      {{ successMessage }}
+    </div>
+
+    <div class="server-error" *ngIf="loginErrorMessage">
+      {{ loginErrorMessage }}
+    </div>
+
+    <div class="button-label">
+      <button type="submit" [disabled]="form.invalid || isSubmitting">
+        {{ isSubmitting? 'CARREGANDO...' : 'LOGAR' }}
+      </button>
+    </div>
+
+  </div>
+
+</form>
+
+</main>
+
+
+
+

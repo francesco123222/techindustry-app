@@ -15,8 +15,8 @@ export const formComponentGuard: CanActivateFn = (route, state) => {
   // CORREÇÃO SSR: Protege o alert do ambiente do servidor
   if (isPlatformBrowser(platformId)) {
     alert('Acesso negado! Faça login para acessar o formulário.');
+    router.navigate(['/']);
   }
 
-  router.navigate(['/']);
   return false;
 };

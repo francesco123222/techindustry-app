@@ -1,0 +1,76 @@
+<main>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <div class="main-register">
+
+    <div class="main-title">
+      <h1>
+        <span>CADASTRAR USUÁRIO</span>
+      </h1>
+      <p>PREENCHA OS CAMPOS:</p>
+    </div>
+
+    <div class="labels">
+
+      <div>
+        <label>Nome de usuário</label>
+        <input type="text" formControlName="usuario"/>
+
+        <div class="error" *ngIf="form.get('usuario')?.touched && form.get('usuario')?.invalid">
+          <span *ngIf="form.get('usuario')?.errors?.['required']">O nome de usuário é obrigatório.</span>
+          <span *ngIf="form.get('usuario')?.errors?.['pattern']">O usuário não pode ser composto por apenas números.</span>
+        </div>
+
+        <div class="server-error" *ngIf="usuarioDuplicadoMessage">
+          <span>{{ usuarioDuplicadoMessage }}</span>
+        </div>
+      </div>
+
+      <div>
+        <label>CPF</label>
+        <input type="text" formControlName="cpf" maxlength="14" (input)="aplicarMascaraCpf($event)"/>
+
+        <div class="error" *ngIf="form.get('cpf')?.touched && form.get('cpf')?.invalid">
+          <span *ngIf="form.get('cpf')?.errors?.['required']">O CPF é obrigatório.</span>
+          <span *ngIf="form.get('cpf')?.errors?.['pattern']">Digite um CPF válido com 11 números.</span>
+          <span *ngIf="form.get('cpf')?.errors?.['cpfInvalido']">Este não é um número de CPF válido.</span>
+        </div>
+
+        <div class="server-error" *ngIf="cpfDuplicadoMessage">
+          <span>{{ cpfDuplicadoMessage }}</span>
+        </div>
+      </div>
+
+      <div>
+        <label>Senha</label>
+        <input type="password" formControlName="senha" maxlength="100"/>
+
+        <div class="error" *ngIf="form.get('senha')?.touched && form.get('senha')?.invalid">
+          <span *ngIf="form.get('senha')?.errors?.['required']">A senha é obrigatória.</span>
+          <span *ngIf="form.get('senha')?.errors?.['minlength']">A sua senha deve ter pelo menos 6 caracteres.</span>
+          <span *ngIf="form.get('senha')?.errors?.['maxlength']">A sua senha deve ter no máximo 100 caracteres.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div *ngIf="successMessage" class="success">
+      {{ successMessage }}
+    </div>
+
+    <div class="button-label">
+      <button type="submit" [disabled]="form.invalid || isSubmitting">
+        {{ isSubmitting? 'CADASTRANDO...' : 'CADASTRAR' }}
+      </button>
+    </div>
+
+  </div>
+
+</form>
+
+</main>
+
+
+
+

@@ -6,10 +6,15 @@ import { ConsultComponent } from './site/admin/consult-component/consult-compone
 import { adminGuard } from './guards/admin.guard';
 import { formComponentGuard } from './guards/form-component.guard';
 import { HomeComponent } from './site/home/home';
+import { UserRegister } from './site/user/register/user.register';
+import { userGuard } from './guards/user.guard';
+import { UserLogin } from './site/user/login/user.login';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent},
-  { path: 'status', component: ServerComponent},
+  { path: 'status', component: ServerComponent, canActivate: [adminGuard]},
+  { path: 'registrar', component: UserRegister},
+  { path: 'logar', component: UserLogin},
   { path: 'cadastrar_componente', component: RegisterComponent, canActivate: [formComponentGuard]},
   { path: 'lista_componentes', component: ListComponent, canActivate: [adminGuard]},
   { path: 'consultar_componente', component: ConsultComponent, canActivate: [adminGuard]}

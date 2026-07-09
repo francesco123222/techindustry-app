@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, afterNextRender } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { InterfaceComponent } from '../../../user/register-component/interface-component';
 import { CommonModule } from '@angular/common';
@@ -9,18 +9,19 @@ import { CommonModule } from '@angular/common';
   templateUrl: './list-component.html',
   styleUrl: './list-component.css',
 })
-export class ListComponent implements OnInit {
+export class ListComponent {
   componentes: InterfaceComponent[] = [];
   carregando: boolean = true;
 
   constructor(
     private http: HttpClient,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
 
-  ngOnInit(): void {
+  afterNextRender(() => {
     this.listarComponentes();
-  }
+  });
+}
 
   listarComponentes(): void {
     this.carregando = true;

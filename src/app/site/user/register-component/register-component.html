@@ -69,14 +69,14 @@
             {{ form.get('descricao')?.value?.length || 0 }} / 150 caracteres
           </small>
 
-          <div class="error" *ngIf="form.get('descricao')?.touched && form.get('descricao')?.invalid">
+          <div class="error-desc" *ngIf="form.get('descricao')?.touched && form.get('descricao')?.invalid">
             <span *ngIf="form.get('descricao')?.errors?.['required']">A descrição do componente é obrigatória.</span>
             <span *ngIf="form.get('descricao')?.errors?.['maxlength']">Máximo de 150 caracteres.</span>
           </div>
         </div>
 
         <!-- PREÇO -->
-         <div>
+         <div class="preco">
           <label>Preço</label>
           <input type="number" formControlName="preco"/>
 

@@ -88,6 +88,10 @@ form {
   flex-direction: column;
 }
 
+.preco {
+  margin-top: -10px;
+}
+
 .labels label {
   font-weight: 700;
   font-size: 0.9rem;
@@ -186,6 +190,13 @@ button:disabled {
   color: #dc3545;
   font-size: 0.8rem;
   margin-top: 5px;
+  font-weight: 600;
+}
+
+.error-desc {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: -16px;
   font-weight: 600;
 }
 

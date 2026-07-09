@@ -5,7 +5,7 @@
   </div>
 
   <div class="menu-grid">
-    @if (authService.hasRole('ADMIN')) {
+    @if (authService.perfilUsuarioAtual() === 'ADMIN') {
     <a routerLink="/status" class="menu-card">
       <div class="icon">🖥️</div>
       <div class="card-info">
@@ -15,7 +15,37 @@
     </a>
   }
 
-    @if (authService.canCreateComponent()) {
+    @if (authService.perfilUsuarioAtual() === null) {
+      <a routerLink="/registrar" class="menu-card">
+        <div class="icon-register"></div>
+        <div class="card-info">
+          <h3>Cadastrar Usuário</h3>
+          <p>Novo no sistema? Cadastra-se.</p>
+        </div>
+      </a>
+    }
+
+    @if (authService.perfilUsuarioAtual() === null) {
+    <a routerLink="/logar" class="menu-card">
+      <div class="icon-login"></div>
+      <div class="card-info">
+        <h3>Logar</h3>
+        <p>Fez o cadastro? Logue para autenticar.</p>
+      </div>
+    </a>
+    }
+
+    @if (authService.perfilUsuarioAtual() !== null) {
+    <div (click)="logoutUsuario()" class="menu-card logout-card" style="cursor: pointer;" role="button">
+      <div class="icon">🚪</div>
+      <div class="card-info">
+        <h3>Sair</h3>
+        <p>Encerrar a sessão atual</p>
+      </div>
+    </div>
+    }
+
+    @if (authService.perfilUsuarioAtual() === 'USER' || authService.perfilUsuarioAtual() === 'ADMIN') {
     <a routerLink="/cadastrar_componente" class="menu-card">
       <div class="icon">➕</div>
       <div class="card-info">
@@ -25,7 +55,7 @@
     </a>
   }
 
-    @if (authService.hasRole('ADMIN')) {
+    @if (authService.perfilUsuarioAtual() === 'ADMIN') {
     <a routerLink="/lista_componentes" class="menu-card">
       <div class="icon">📋</div>
       <div class="card-info">
@@ -35,7 +65,7 @@
     </a>
   }
 
-    @if (authService.hasRole('ADMIN')) {
+    @if (authService.perfilUsuarioAtual() === 'ADMIN') {
     <a routerLink="/consultar_componente" class="menu-card">
       <div class="icon">🔍</div>
       <div class="card-info">

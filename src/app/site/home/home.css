@@ -99,6 +99,23 @@
   filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1));
 }
 
+.icon-register {
+  background-image: url('https://cdn-icons-png.flaticon.com/128/1077/1077012.png');
+  width: 40px;   /* Ajuste conforme o tamanho do seu layout */
+  height: 40px;
+  margin-left: 6.5px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.icon-login {
+  background-image: url('https://cdn-icons-png.flaticon.com/128/7456/7456683.png');
+  width: 40px;   /* Ajuste conforme o tamanho do seu layout */
+  height: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
 .card-info {
   flex: 1;
   text-align: center; /* Centraliza o texto caso tenha mais de uma linha */
