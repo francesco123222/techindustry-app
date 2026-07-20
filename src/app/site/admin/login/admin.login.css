@@ -1,0 +1,239 @@
+main {
+  min-height: 100vh; /* Permite rolar se a tela for pequena */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f3f4f6;
+  font-family: 'Segoe UI', Roboto, sans-serif; /* Unificado com o padrão do sistema */
+  padding: 40px 20px;
+  box-sizing: border-box;
+
+  /* Configuração da Imagem */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                    url('https://images.unsplash.com/photo-1644818749896-3a18bf68ec4a?q=80&w=1039&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* O container do form agora centraliza o bloco completo */
+form {
+  max-width: 550px; /* Alargado para dar mais respiro aos campos */
+  width: 100%;
+}
+
+/* CABEÇALHO FORA DO CARD (FORÇADO POR POSICIONAMENTO) */
+.main-title {
+  text-align: center;
+
+  /* ADICIONADO: Força o título a sair de dentro do card branco e subir */
+  position: absolute;
+  top: -100px;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+.main-title h1 {
+  font-size: 2.3rem;
+  color: #ffffff !important; /* FORÇADO: Garante que a segunda palavra fique branca */
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); /* Sombra para destacar no circuito */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.main-title h1 span:first-child {
+  color: #00d4ff !important; /* FORÇADO: Ciano Neon brilhante */
+  font-weight: 800;
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+}
+
+.main-title p {
+  font-size: 1rem;
+  color: #ffffff !important; /* FORÇADO: Branco puro para o "PREENCHA OS CAMPOS" */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* CARD DO FORMULÁRIO COM GLASSMORPHISM */
+.main-register {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  padding: 35px 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  /* ADICIONADO: Margem superior para dar espaço ao título que vai flutuar acima */
+  margin-top: 70px;
+  position: relative;
+}
+
+.labels {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* Mais espaço entre um bloco de input e outro */
+}
+
+.labels div {
+  display: flex;
+  flex-direction: column;
+}
+
+.preco {
+  margin-top: -10px;
+}
+
+.labels label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #4a5568;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.labels input,
+.labels select {
+  width: 100%;
+  padding: 12px 16px; /* Inputs mais robustos e fáceis de clicar */
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #ffffff;
+  outline: none;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+.labels input:focus,
+.labels select:focus {
+  border-color: #1565c0;
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.2);
+}
+
+/* Contador de caracteres menor e discreto */
+small {
+  align-self: flex-end;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 500;
+}
+.text-danger {
+  color: #dc3545 !important;
+  font-weight: bold;
+}
+
+/* ÁREA DOS BOTÕES */
+.button-label {
+  display: flex;
+  gap: 12px; /* Permite colocar os botões lado a lado caso seja edição */
+  margin-top: 30px;
+}
+
+.button-label button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1565c0; /* Azul oficial adotado no sistema */
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.25);
+}
+
+.button-label button:hover {
+  background-color: #0d47a1;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background-color: #cbd5e1 !important;
+  color: #94a3b8 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.btn-cancel {
+  background-color: #dc3545 !important;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.25) !important;
+}
+.btn-cancel:hover {
+  background-color: #bd2130 !important;
+}
+
+/* Alertas de validação */
+.success {
+  background-color: #def7ec;
+  color: #03543f;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 20px;
+  border: 1px solid #bfecdb;
+  font-weight: 600;
+  text-align: center;
+}
+
+.error {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.server-error {
+  color: #ff3333; /* Cor vermelha para o erro */
+  font-size: 14px;
+  margin-top: 10px;
+  display: block; /* Garante que o elemento ocupe espaço na tela */
+  font-weight: bold;
+}
+
+.error-desc {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: -16px;
+  font-weight: 600;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border: 1px solid #dc3545 !important;
+  background-color: #fdf2f2;
+}
+
+
+/* RESPONSIVIDADE (CELULAR) */
+@media (max-width: 600px) {
+  .main-register {
+    padding: 25px 20px;
+    margin-top: 120px; /* Dá mais espaço para o título no mobile */
+  }
+
+  .main-title h1 {
+    font-size: 1.6rem;
+    flex-direction: column; /* Empilha 'CADASTRAR' e 'COMPONENTE' */
+    gap: 2px;
+  }
+
+  .main-title {
+    top: -130px;
+  }
+
+  .button-label {
+    flex-direction: column; /* Empilha os botões de Salvar e Cancelar se for edição */
+    gap: 10px;
+  }
+}

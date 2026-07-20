@@ -22,6 +22,41 @@ export class ConsultComponent {
   carregando: boolean = false;
   mensagemErro: string = '';
 
+
+  listarTodos(): void {
+    this.carregando = true;
+    this.mensagemErro = '';
+    this.nomeBusca = '';
+    this.componenteEncontrado = [];
+    this.cdr.detectChanges();
+
+    this.http.get<InterfaceComponent[]>(`http://localhost:8080/api/componentes`)
+      .subscribe({
+        next: (resultado) => {
+          setTimeout(() => {
+            this.componenteEncontrado = resultado;
+            this.carregando = false;
+
+            if (resultado.length === 0) {
+              this.mensagemErro = 'Não há nenhum componente cadastrado no sistema'
+            }
+
+            this.cdr.detectChanges();
+          }, 0);
+        },
+        error: (err) => {
+          setTimeout(() => {
+            this.carregando = false;
+            this.componenteEncontrado = [];
+            this.mensagemErro = 'Ocorreu um erro ao listar os componentes.';
+            this.cdr.detectChanges();
+          }, 0);
+        }
+      })
+
+
+  }
+
   buscarPorNome(): void {
     if (!this.nomeBusca.trim()) {
       this.mensagemErro = 'Por favor, digite o nome de um componente.';

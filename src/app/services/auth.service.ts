@@ -7,15 +7,28 @@ import { Inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 export class AuthService {
 
   perfilUsuarioAtual = signal<'USER' | 'ADMIN' | null>(null);
+  nomeUsuarioAtual = signal<string | null>(null);
   private isBrowser: boolean;
+
+  setUsuario(usuario: string) {
+    this.nomeUsuarioAtual.set(usuario);
+
+    if (this.isBrowser) {
+      localStorage.setItem('nome_usuario', usuario);
+  }
+}
 
   constructor(@Inject(PLATFORM_ID) platformId: Object) {
     this.isBrowser = isPlatformBrowser(platformId);
 
     if (this.isBrowser) {
       const salvo = localStorage.getItem('perfil_usuario') as 'USER' | 'ADMIN' | null;
+      const usuario = localStorage.getItem('nome_usuario');
       if (salvo) {
         this.perfilUsuarioAtual.set(salvo);
+      }
+      if (usuario) {
+        this.nomeUsuarioAtual.set(usuario);
       }
     }
    }
@@ -37,7 +50,7 @@ export class AuthService {
   }
 
    canCreateComponent(): boolean {
-    return this.hasRole('USER') || this.hasRole('ADMIN');
+    return this.hasRole('USER');
   }
 
    canEditComponent(): boolean {
@@ -68,8 +81,10 @@ export class AuthService {
 
    logout(): void {
     this.perfilUsuarioAtual.set(null);
+    this.nomeUsuarioAtual.set(null);
     if (this.isBrowser) {
-    localStorage.removeItem('perfil_usuario');
+      localStorage.removeItem('perfil_usuario');
+      localStorage.removeItem('nome_usuario');
     }
   }
 }

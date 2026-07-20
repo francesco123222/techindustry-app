@@ -1,1 +1,55 @@
-<p>list-user works!</p>
+<main>
+
+<div class="list-container">
+  <div class="list-header">
+    <h2>Lista de Usuários</h2>
+  </div>
+
+  <div class="table-responsive">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (atributo of usuarios; track atributo.id) {
+          <tr>
+            <td class="id-column">{{ atributo.id }}</td>
+            <td class="bold-column">{{ atributo.usuario }}</td>
+            <td class="bold-column">{{ atributo.cpf }}</td>
+
+            <td>
+              @if (atributo.role === 'ADMIN') {
+                <span class="badge admin-badge">{{ atributo.role }}</span>
+              } @else {
+                <span class="badge user-badge">{{ atributo.role }}</span>
+              }
+            </td>
+          </tr>
+        }
+
+        @if (carregando) {
+          <tr>
+            <td colspan="5" class="empty-row">
+              Buscando usuários no banco de dados...
+            </td>
+          </tr>
+        }
+
+        @if (!carregando && usuarios.length === 0) {
+          <tr>
+            <td colspan="5" class="empty-row">
+              Nenhum usuário cadastrado no sistema.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>

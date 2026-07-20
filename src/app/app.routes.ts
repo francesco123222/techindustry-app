@@ -9,13 +9,19 @@ import { HomeComponent } from './site/home/home';
 import { UserRegister } from './site/user/register/user.register';
 import { userGuard } from './guards/user.guard';
 import { UserLogin } from './site/user/login/user.login';
+import { ListUser } from './site/admin/lists/list-user/list-user';
+import { HomeAdmin } from './site/home-admin/home-admin';
+import { AdminLogin } from './site/admin/login/admin.login';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent},
+  { path: 'admin', component: HomeAdmin, canActivate: [adminGuard]},
   { path: 'status', component: ServerComponent, canActivate: [adminGuard]},
   { path: 'registrar', component: UserRegister},
   { path: 'logar', component: UserLogin},
+  { path: 'logar-admin', component: AdminLogin},
   { path: 'cadastrar_componente', component: RegisterComponent, canActivate: [formComponentGuard]},
   { path: 'lista_componentes', component: ListComponent, canActivate: [adminGuard]},
+  { path: 'lista_usuarios', component: ListUser, canActivate: [adminGuard]},
   { path: 'consultar_componente', component: ConsultComponent, canActivate: [adminGuard]}
 ]

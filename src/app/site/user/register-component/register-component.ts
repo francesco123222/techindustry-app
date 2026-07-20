@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -14,8 +14,9 @@ import { AuthService } from '../../../services/auth.service';
   styleUrl: './register-component.css',
 })
 export class RegisterComponent implements OnInit {
-  authService = inject(AuthService);
-  private platformId = inject(PLATFORM_ID)
+  authService = inject(AuthService);;
+  private platformId = inject(PLATFORM_ID);
+  private cdr = inject(ChangeDetectorRef);
 
   form!: FormGroup;
   successMessage: string = '';
@@ -82,7 +83,8 @@ export class RegisterComponent implements OnInit {
   }
 
   cancelarEdicao(): void {
-    this.router.navigate(['/']);
+    const rotaRetorno = this.isEdicao? '/admin' : '/'
+    this.router.navigate([rotaRetorno])
   }
 
 
@@ -99,10 +101,17 @@ export class RegisterComponent implements OnInit {
           console.log('Sucesso', res);
 
           this.successMessage = this.isEdicao? 'Componente atualizado com sucesso!' : 'Componente registrado com sucesso.'
-          this.form.reset();
+
+          const rotaRedirecionamento = this.isEdicao? '/admin' : '/';
+
+          if (!this.isEdicao) {
+            this.form.reset();
+          }
+
+          this.cdr.detectChanges();
 
           setTimeout(() => {
-            this.router.navigate(['/']);
+            this.router.navigate([rotaRedirecionamento]);
           }, 2000);
         },
         error: (err) => {

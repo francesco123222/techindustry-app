@@ -14,7 +14,7 @@ export const adminGuard: CanActivateFn = (route, state) => {
 
   // CORREÇÃO SSR: Só dispara o alert se estiver rodando no navegador do cliente
   if (isPlatformBrowser(platformId)) {
-    alert('Acesso negado! Apenas administradores podem consultar ou listar componentes.');
+    alert('Acesso negado! Apenas administradores podem consultar, listar componentes, entre demais outras atribuições.');
     router.navigate(['/']);
   }
 

@@ -1,20 +1,13 @@
 <main class="home-container">
   <div class="welcome-section">
-    <h1>BEM-VINDO AO <span>TECH INDUSTRY</span></h1>
+    <h1>BEM-VINDO(A) AO <span>TECH INDUSTRY</span></h1>
+    <h1> <span>{{ authService.nomeUsuarioAtual() }} </span></h1>
     <p class="subtitle">Gestão de Componentes e da Indústria</p>
   </div>
 
   <div class="menu-grid">
-    @if (authService.perfilUsuarioAtual() === 'ADMIN') {
-    <a routerLink="/status" class="menu-card">
-      <div class="icon">🖥️</div>
-      <div class="card-info">
-        <h3>Status</h3>
-        <p>Verificar integridade do servidor</p>
-      </div>
-    </a>
-  }
 
+    <!-- CADASTRO DE USUÁRIO -->
     @if (authService.perfilUsuarioAtual() === null) {
       <a routerLink="/registrar" class="menu-card">
         <div class="icon-register"></div>
@@ -25,6 +18,7 @@
       </a>
     }
 
+    <!-- LOGIN DE USUÁRIO -->
     @if (authService.perfilUsuarioAtual() === null) {
     <a routerLink="/logar" class="menu-card">
       <div class="icon-login"></div>
@@ -35,44 +29,25 @@
     </a>
     }
 
-    @if (authService.perfilUsuarioAtual() !== null) {
-    <div (click)="logoutUsuario()" class="menu-card logout-card" style="cursor: pointer;" role="button">
-      <div class="icon">🚪</div>
-      <div class="card-info">
-        <h3>Sair</h3>
-        <p>Encerrar a sessão atual</p>
-      </div>
-    </div>
-    }
-
-    @if (authService.perfilUsuarioAtual() === 'USER' || authService.perfilUsuarioAtual() === 'ADMIN') {
+    <!-- CADASTRAR COMPONENTE (USER) -->
+    @if (authService.perfilUsuarioAtual() === 'USER') {
     <a routerLink="/cadastrar_componente" class="menu-card">
       <div class="icon">➕</div>
       <div class="card-info">
-        <h3>Cadastrar</h3>
+        <h3>Cadastrar Componente</h3>
         <p>Registrar novo componente técnico</p>
       </div>
     </a>
   }
 
-    @if (authService.perfilUsuarioAtual() === 'ADMIN') {
-    <a routerLink="/lista_componentes" class="menu-card">
-      <div class="icon">📋</div>
+    @if (authService.perfilUsuarioAtual() !== null) {
+    <div (click)="logoutUsuario()" class="menu-card logout-card" style="cursor: pointer;" role="button" title="/logout">
+      <div class="icon">🚪</div>
       <div class="card-info">
-        <h3>Lista</h3>
-        <p>Visualizar catálogo completo</p>
+        <h3>Sair</h3>
+        <p>Encerrar a sessão atual.</p>
       </div>
-    </a>
-  }
-
-    @if (authService.perfilUsuarioAtual() === 'ADMIN') {
-    <a routerLink="/consultar_componente" class="menu-card">
-      <div class="icon">🔍</div>
-      <div class="card-info">
-        <h3>Consultar</h3>
-        <p>Busca detalhada e edição</p>
-      </div>
-    </a>
-  }
+    </div>
+    }
   </div>
 </main>

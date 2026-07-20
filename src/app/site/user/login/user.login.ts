@@ -72,11 +72,9 @@ export class UserLogin implements OnInit {
             localStorage.setItem('token', res.token);
           }
 
-          if (res.role === 'ADMIN') {
-            this.authService.simulatedLoginAsAdmin();
-          } else {
-            this.authService.simulatedLoginAsUser();
-          }
+          this.authService.setUsuario(res.usuario + "!");
+
+          this.authService.simulatedLoginAsUser();
 
           this.isSubmitting = false;
           this.successMessage = 'Usuário logado com sucesso!'
