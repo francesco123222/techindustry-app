@@ -87,19 +87,20 @@ export class AdminLogin implements OnInit {
             this.isSubmitting = false;
 
             if (err.status === 403) {
-              this.loginErrorMessage = 'Acesso negado. Esta área é restrita para administradores.'
+              this.loginErrorMessage = 'Acesso negado. Esta área é restrita para administradores.';
 
               this.form.get('usuario')?.setErrors({ semPermissao: true });
             } else if (err.status === 401 || err.status === 400) {
               this.loginErrorMessage = 'Usuário ou senha inválidos';
-              this.form.get('usuario')?.setErrors({ loginInvalido: true })
-              this.form.get('senha')?.setErrors({ loginInvalido: true })
+
+              this.form.get('usuario')?.setErrors({ loginInvalido: true });
+              this.form.get('senha')?.setErrors({ loginInvalido: true });
             } else {
               this.loginErrorMessage = 'Ocorreu um erro no servidor. Tente mais tarde.'
             }
 
             this.cdr.detectChanges();
-            console.log('Erro:', err.error)
+            console.log('Erro:', err.error);
           });
         }
       });

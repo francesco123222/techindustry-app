@@ -87,20 +87,23 @@ export class UserLogin implements OnInit {
         },
         error: (err) => {
           this.zone.run(() => {
-          this.isSubmitting = false;
+            this.isSubmitting = false;
 
-          if (err.status === 401 || err.status === 400) {
-            this.loginErrorMessage = 'Usuário ou senha inválidos.';
+            if (err.status === 403) {
+              this.loginErrorMessage = 'Acesso negado. Esta área é restrita para usuários.';
 
-            this.form.get('usuario')?.setErrors({ loginInvalido: true })
-            this.form.get('senha')?.setErrors({ loginInvalido: true })
+              this.form.get('usuario')?.setErrors({ semPermissao: true});
+            } else if (err.status === 401 || err.status === 400) {
+              this.loginErrorMessage = 'Usuário ou senha inválidos.';
 
-          } else {
-            this.loginErrorMessage = 'Ocorreu um erro no servidor. Tente mais tarde.';
-          }
+              this.form.get('usuario')?.setErrors({ loginInvalido: true });
+              this.form.get('senha')?.setErrors({ loginInvalido: true });
+            } else {
+              this.loginErrorMessage = 'Ocorreu um erro no servidor. Tente mais tarde.';
+            }
 
-          this.cdr.detectChanges();
-          console.log('Erro:', err.error)
+            this.cdr.detectChanges();
+            console.log('Erro:', err.error);
         });
         }
       });
