@@ -7,11 +7,11 @@ import { adminGuard } from './guards/admin.guard';
 import { formComponentGuard } from './guards/form-component.guard';
 import { HomeComponent } from './site/home/home';
 import { UserRegister } from './site/user/register/user.register';
-import { userGuard } from './guards/user.guard';
 import { UserLogin } from './site/user/login/user.login';
 import { ListUser } from './site/admin/lists/list-user/list-user';
 import { HomeAdmin } from './site/home-admin/home-admin';
 import { AdminLogin } from './site/admin/login/admin.login';
+import { BuyComponent } from './site/user/buy-component/buy-component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent},
@@ -21,7 +21,10 @@ export const routes: Routes = [
   { path: 'logar', component: UserLogin},
   { path: 'logar-admin', component: AdminLogin},
   { path: 'cadastrar_componente', component: RegisterComponent, canActivate: [formComponentGuard]},
+  { path: 'comprar_componente', component: BuyComponent},
   { path: 'lista_componentes', component: ListComponent, canActivate: [adminGuard]},
   { path: 'lista_usuarios', component: ListUser, canActivate: [adminGuard]},
   { path: 'consultar_componente', component: ConsultComponent, canActivate: [adminGuard]}
 ]
+
+//import { userGuard } from './guards/user.guard';

@@ -1,0 +1,452 @@
+:host {
+  display: block;
+}
+
+main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8f9fa;
+
+  /* Configuração da Imagem */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                    url('https://images.unsplash.com/photo-1570880739762-5c25915d0ae5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover;      /* Faz a imagem cobrir a tela toda */
+  background-position: center; /* Centraliza a imagem */
+  background-attachment: fixed; /* Efeito Parallax (opcional) */
+}
+
+.consult-container {
+  max-width: 800px;
+  width: 100%;
+  margin-top: 10rem;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.consult-header {
+  text-align: center;
+}
+
+.consult-header {
+  text-align: center;
+  margin-bottom: 25rem;
+}
+
+.consult-header h1 {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.consult-header h1 span {
+  color: #ffd600; /* Mantém o Amarelo Trânsito */
+  font-weight: 800;
+  /* Brilho reduzido: menor raio (8px) e opacidade mais baixa (0.2) */
+  text-shadow: 0 0 8px rgba(255, 214, 0, 0.2);
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: -22rem;
+  border-radius: 16px;
+  max-width: 500px;
+  margin-left: 8rem;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  flex-wrap: wrap;
+
+}
+/* Coloca os dois botões lado a lado no centro */
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px; /* Espaçamento entre Pesquisar e Ver todos */
+  height: 30px;
+  width: 100%;
+}
+/* Centraliza o botão inferior */
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.remove-all {
+  height: 30px;
+  width: 32%;
+}
+
+.search-box input {
+  width: 100%;            /* Ocupa todo o espaço dos 500px determinados pelo contêiner */
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.08); /* Altura interna perfeita para leitura */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 16px;
+  color: #ffffff;         /* Cor da letra branca para dar contraste no fundo */
+  outline: none;
+  transition: all 0.3s;
+  box-sizing: border-box; /* IMPEDE que o padding estique ou deforme o input */
+}
+.search-box input:focus {
+  border-color: #ffd600;  /* Borda acende no amarelo industrial que escolhemos */
+  background: rgba(255, 255, 255, 0.12); /* Clarea levemente o fundo para dar feedback */
+}
+/* Estilo do texto interno de dica (placeholder) */
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.5); /* Cinza claro suave para o "Pesquisar produto" */
+}
+
+.search-box button {
+  padding: 0 32px;
+  background-color: #1565c0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.search-box button:hover {
+  background-color: #0d47a1;
+  transform: translateY(-1px);
+}
+
+/* Mensagens de Status */
+.info-message, .error-message {
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.info-message {
+  background-color: #f8f9fa;
+  color: #546e7a;
+}
+
+.error-message {
+  background-color: #fde8e8;
+  color: #c53030;
+  border: 1px solid #f8b4b4;
+}
+
+.result-card {
+  background: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  overflow: hidden;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  padding: 5px;
+  border-bottom: 5px solid #ffd600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: #0056b3;
+  font-size: 20px;
+}
+
+.component-id {
+  color: #90a4ae;
+  font-weight: 600;
+  position: absolute;
+  right: 40px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #78909c;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.meta-info {
+  display: flex;
+  justify-self: center;
+  gap: 5rem;
+  margin-bottom: 15px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.area-badge {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  display: flex;
+  justify-content: center;
+}
+
+.type-badge {
+  background-color: #fdf2e9; /* Tom de pele harmônico */
+  color: #b05d23;
+  display: flex;
+  justify-content: center;
+}
+
+.description-section {
+  margin-bottom: 24px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.description-section .label {
+  display: flex;
+  justify-content: center;
+}
+
+.description-text {
+  color: #37474f;
+  line-height: 1.4;
+  font-size: 20px;
+  margin-top: -8.5px;
+
+  text-align: center; /* Alinha o texto nas margens esquerda e direita */
+  padding: 0 70px;     /* Dá um respiro nas laterais (ajuste se precisar de mais) */
+}
+
+.price-section {
+  border-top: 1px solid #f0f0f0;
+  margin-top: -15px;
+  padding-top: 10px;
+  right: 60px;
+}
+.price-section span,
+.price-section h2 {
+  margin-left: 10px;
+  margin-top: 10px;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  justify-content: right;
+  border-radius: 6.5px;        /* Bordas arredondadas combinando com o card */
+  overflow: hidden;          /* Garante que os botões respeitem o arredondamento */
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  height: 25px;              /* Altura alinhada com o padrão dos seus botões */
+  margin-right: 20px;
+  margin-top: -20px;
+  margin-bottom: 30px;
+}
+
+.qty-btn {
+  background-color: #f8f9fa; /* Fundo cinza claro idêntico ao do seu card-header */
+  color: #37474f;            /* Mesma cor do seu texto de descrição */
+  border: none;
+  width: 32px;
+  height: 100%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.2s ease;
+}
+
+/* Efeito visual ao passar o mouse nos botões */
+.qty-btn:hover {
+  background-color: #eceff1; /* Escurece levemente no hover */
+}
+
+/* Efeito visual ao clicar nos botões */
+.qty-btn:active {
+  background-color: #cfd8dc;
+}
+
+.qty-input {
+  width: 12rem;
+  text-align: center;
+  border: none;
+
+  /* Adiciona bordas nítidas nas laterais do número */
+  border-left: 1px solid #b0bec5 !important;
+  border-right: 1px solid #b0bec5 !important;
+
+  font-size: 16px;
+  font-weight: 800;
+  color: #37474f;
+
+  /* Coloca um fundo sutil para destacar a caixinha do número */
+  background-color: #f5f7f8 !important;
+}
+
+/* Remove as setinhas padrão de número que o navegador cria */
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-input {
+  -moz-appearance: textfield; /* Para Firefox */
+}
+
+.price-value {
+  margin: 4px 0 0 0;
+  margin-bottom: 10px;
+  color: #2e7d32;
+  font-size: 28px;
+}
+
+
+.card-actions, .button {
+  display: flex;
+  justify-content: center;
+  margin-top: -25px;
+}
+
+.btn-buy {
+  padding: 8px 16px;
+  border-radius: 8px;
+  margin-top: -35px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+.btn-buy {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+.btn-buy:hover { background-color: #1b5e20; transform: translateY(-1px); }
+
+.checkout-footer {
+  position: fixed;   /* Fixa o elemento na tela */
+  cursor: move;
+  top: 50%;          /* Alinha no meio da altura vertical */
+  transform: translateY(-55%); /* Centraliza verticalmente com perfeição */
+  right: 18rem;        /* Distância fixa da borda esquerda da tela */
+  z-index: 1000;     /* Garante que fique por cima de outros elementos */
+
+  display: flex;
+  flex-direction: column; /* Empilha as informações para virar um card vertical */
+  align-items: center;
+  gap: 20px;         /* Espaço entre o valor total e o botão */
+
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  padding: 25px;
+  width: 240px;      /* Define uma largura fixa ideal para um card lateral */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.total-box {
+  display: flex;
+  flex-direction: column;
+  text-align: center; /* Centraliza os textos dentro do bloco */
+}
+
+.total-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #78909c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.total-amount {
+  margin: 6px 0 0 0;
+  color: #0056b3;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* Botão ajustado para ocupar toda a largura interna do card */
+.btn-checkout {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  width: 100%;       /* Ocupa toda a largura interna disponível */
+  padding: 12px 0;   /* Ajuste de padding vertical */
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+}
+
+.btn-checkout:hover {
+  background-color: #1b5e20;
+  transform: translateY(-2px);
+}
+
+.btn-checkout:active {
+  transform: translateY(0);
+}
+
+/* Aplica opacidade suave e remove sombras do card quando a quantidade for zero */
+.result-card.disabled-card {
+  opacity: 0.95;
+  box-shadow: none;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Estilo para quando o botão Comprar estiver desabilitado */
+.btn-buy:disabled {
+  background-color: #b0bec5 !important; /* Muda o verde para um cinza neutro */
+  color: #ffffff !important;
+  cursor: not-allowed;                 /* Muda o ponteiro do mouse para "bloqueado" */
+  transform: none !important;          /* Remove efeitos de movimento/hover */
+  box-shadow: none !important;
+}
+
+.btn-clear-cart {
+  background-color: #d32f2f;
+  color: #ffffff;
+  border: none; /* Removido border para ficar idêntico ao de finalizar */
+  width: 100%;
+  padding: 12px 0; /* Aumentado um pouco para bater com o tamanho do btn-checkout */
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  margin-top: -6.5px; /* Ajustado para dar um espaçamento positivo do botão de cima */
+
+  /* Adicionado sombras e efeito de transição de movimento */
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+}
+
+.btn-clear-cart:hover {
+  background-color: #b71c1c; /* Tom de vermelho escuro mais equilibrado */
+  transform: translateY(-2px); /* Efeito de flutuar levemente */
+  box-shadow: 0 6px 15px rgba(211, 47, 47, 0.35); /* Sombra acompanha a elevação */
+}
+
+.btn-clear-cart:active {
+  transform: translateY(0); /* Volta para a posição normal ao clicar */
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+}

@@ -52,9 +52,11 @@ export class ConsultComponent {
             this.cdr.detectChanges();
           }, 0);
         }
-      })
+      });
+  }
 
-
+  removerTodos(): void {
+    this.componenteEncontrado = [];
   }
 
   buscarPorNome(): void {

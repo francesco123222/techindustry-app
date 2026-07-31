@@ -1,10 +1,10 @@
 import { Component, OnInit, inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router'
 import { InterfaceComponent } from './interface-component';
 import { AuthService } from '../../../services/auth.service';
+import { ComponentService } from '../../../services/register/component/component.service';
 
 @Component({
   selector: 'app-register-component',
@@ -14,27 +14,17 @@ import { AuthService } from '../../../services/auth.service';
   styleUrl: './register-component.css',
 })
 export class RegisterComponent implements OnInit {
-  authService = inject(AuthService);;
+  authService = inject(AuthService);
+  private componentService = inject(ComponentService);
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
 
   form!: FormGroup;
   successMessage: string = '';
   isEdicao: boolean = false;
-
-  tiposPorArea: Record<string, string[]> = {
-    'ELECTRONICO': ['Passivos', 'Semicondutores', 'Optoeletronicos', 'FontesEnergia'],
-    'MECANICO': ['ElementosFixacao', 'ElementosTransmissao', 'ElementosApoio', 'Estruturais'],
-    'ROBOTICA': ['Controladores', 'Atuadores', 'Sensores', 'DriversPotencia']
-  }
-
   tiposFiltrados: string[] = [];
-
-  constructor(
-    private fb: FormBuilder,
-    private http: HttpClient,
-    private router: Router
-  ) {}
 
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -63,8 +53,11 @@ export class RegisterComponent implements OnInit {
 
   private atualizarFiltroTipo(area: string, manterValor: boolean = false) : void {
     const campoTipo = this.form.get('typeComponent');
-    if (area && this.tiposPorArea[area]) {
-      this.tiposFiltrados = this.tiposPorArea[area];
+
+    const listaTipos = this.componentService.tiposPorArea[area];
+
+    if (area && listaTipos) {
+      this.tiposFiltrados = listaTipos;
       campoTipo?.enable();
     } else {
       this.tiposFiltrados = [];
@@ -93,14 +86,18 @@ export class RegisterComponent implements OnInit {
     if (this.form.invalid) return;
 
     const data = this.form.getRawValue() as InterfaceComponent;
-    const url = this.isEdicao ? `http://localhost:8080/api/atualizar/${data.id}` : `http://localhost:8080/api/cadastrar_componente`;
-    const request = this.http[this.isEdicao ? 'put' : 'post'](url, data);
+
+    const request = this.isEdicao
+      ? this.componentService.atualizar(data)
+      : this.componentService.cadastrar(data);
 
       request.subscribe({
         next: (res) => {
           console.log('Sucesso', res);
 
-          this.successMessage = this.isEdicao? 'Componente atualizado com sucesso!' : 'Componente registrado com sucesso.'
+          this.successMessage = this.isEdicao
+          ? 'Componente atualizado com sucesso!'
+          : 'Componente registrado com sucesso.';
 
           const rotaRedirecionamento = this.isEdicao? '/admin' : '/';
 

@@ -16,7 +16,12 @@
     />
     <button (click)="buscarPorNome()">Pesquisar</button>
     <button (click)="listarTodos()">Ver todos</button>
+
+  <div class="footer-actions">
+    <button class="remove-all" (click)="removerTodos()">Remover todos</button>
   </div>
+  </div>
+
 
   <!-- Feedback de Carregamento -->
   @if (carregando) {

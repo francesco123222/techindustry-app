@@ -2,9 +2,9 @@ import { Component, OnInit, inject, PLATFORM_ID, ChangeDetectorRef, NgZone } fro
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
-import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router'
 import { InterfaceUserLogin } from './interface-userlogin';
+import { UserLoginService } from '../../../services/user_login/user-login.service';
 
 @Component({
   selector: 'app-login',
@@ -15,6 +15,7 @@ import { InterfaceUserLogin } from './interface-userlogin';
 })
 export class UserLogin implements OnInit {
   authService = inject(AuthService);
+  private userLoginService = inject(UserLoginService);
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
   private zone = inject(NgZone);
@@ -26,7 +27,6 @@ export class UserLogin implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private http: HttpClient,
     private router: Router
   ) {}
 
@@ -60,20 +60,18 @@ export class UserLogin implements OnInit {
     this.isSubmitting = true;
     this.cdr.detectChanges();
 
-    const data = this.form.getRawValue() as InterfaceUserLogin
-    const url = 'http://localhost:8080/auth/login'
-    const request = this.http.post(url, data);
+    const data = this.form.getRawValue() as InterfaceUserLogin;
 
-      request.subscribe({
+      this.userLoginService.logarUsuario(data).subscribe({
         next: (res : any) => {
           console.log('Sucesso', res);
 
-          if(res.token) {
-            localStorage.setItem('token', res.token);
+          if (res.token) {
+            this.authService.salvarToken(res.token);
           }
 
-          this.authService.setUsuario(res.usuario + "!");
-
+          this.authService.setIdUsuario(res.id);
+          this.authService.setUsuario(res.usuario);
           this.authService.simulatedLoginAsUser();
 
           this.isSubmitting = false;
@@ -85,25 +83,20 @@ export class UserLogin implements OnInit {
             this.router.navigate(['/']);
           }, 2000);
         },
-        error: (err) => {
+        error: (errInvalid) => {
           this.zone.run(() => {
             this.isSubmitting = false;
+            this.loginErrorMessage = errInvalid.mensagem;
 
-            if (err.status === 403) {
-              this.loginErrorMessage = 'Acesso negado. Esta área é restrita para usuários.';
-
+            if (errInvalid.tipo === 'semPermissao') {
               this.form.get('usuario')?.setErrors({ semPermissao: true});
-            } else if (err.status === 401 || err.status === 400) {
-              this.loginErrorMessage = 'Usuário ou senha inválidos.';
-
+            } else if (errInvalid.tipo === 'loginInvalido') {
               this.form.get('usuario')?.setErrors({ loginInvalido: true });
               this.form.get('senha')?.setErrors({ loginInvalido: true });
-            } else {
-              this.loginErrorMessage = 'Ocorreu um erro no servidor. Tente mais tarde.';
             }
 
             this.cdr.detectChanges();
-            console.log('Erro:', err.error);
+            console.log('Erro tratado:', errInvalid);
         });
         }
       });

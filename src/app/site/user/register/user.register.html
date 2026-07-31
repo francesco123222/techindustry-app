@@ -29,7 +29,7 @@
 
       <div>
         <label>CPF</label>
-        <input type="text" formControlName="cpf" maxlength="14" (input)="aplicarMascaraCpf($event)"/>
+        <input type="text" formControlName="cpf" maxlength="14" (input)="maskServiceCpf($event)"/>
 
         <div class="error" *ngIf="form.get('cpf')?.touched && form.get('cpf')?.invalid">
           <span *ngIf="form.get('cpf')?.errors?.['required']">O CPF é obrigatório.</span>

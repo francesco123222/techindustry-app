@@ -1,9 +1,10 @@
-import { Component, OnInit, inject, PLATFORM_ID, ChangeDetectorRef, NgZone } from '@angular/core';
+import { MaskService } from './../../../services/mask_service/mask.service';
+import { UserRegisterService } from '../../../services/register/user_register/user-register.service';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { cpfValido } from './cpf.validator';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
-import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router'
 import { InterfaceUserRegister } from './interface-userregister';
 
@@ -16,9 +17,9 @@ import { InterfaceUserRegister } from './interface-userregister';
 })
 export class UserRegister implements OnInit {
   authService = inject(AuthService);
-  private platformId = inject(PLATFORM_ID);
+  private userRegisterService = inject(UserRegisterService);
+  private maskService = inject(MaskService)
   private cdr = inject(ChangeDetectorRef);
-  private zone = inject(NgZone)
 
   form!: FormGroup;
   successMessage: string = '';
@@ -28,7 +29,6 @@ export class UserRegister implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private http: HttpClient,
     private router: Router
   ) {}
 
@@ -54,25 +54,8 @@ export class UserRegister implements OnInit {
     })
   }
 
-  aplicarMascaraCpf(event: Event): void {
-    const input = event.target as HTMLInputElement
-
-    let valor = input.value.replace(/\D/g, '');
-
-    if (valor.length > 11) {
-      valor = valor.substring(0, 11)
-    }
-
-    if (valor.length > 9) {
-      valor = valor.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
-    } else if (valor.length > 6) {
-      valor = valor.replace(/^(\d{3})(\d{3})(\d{1,3})$/, '$1.$2.$3');
-    } else if (valor.length > 3) {
-      valor = valor.replace(/^(\d{3})(\d{1,3})$/, '$1.$2');
-    }
-
-    input.value = valor;
-    this.form.get('cpf')?.setValue(valor, { emitEvent: false });
+  maskServiceCpf(event: Event): void {
+      this.maskService.aplicarMascaraCpf(event, this.form);
     }
 
 
@@ -85,11 +68,9 @@ export class UserRegister implements OnInit {
     this.isSubmitting = true;
     this.cdr.detectChanges();
 
-    const data = this.form.getRawValue() as InterfaceUserRegister
-    const url = 'http://localhost:8080/api/cadastrar-usuario'
-    const request = this.http.post(url, data);
+    const data = this.form.getRawValue() as InterfaceUserRegister;
 
-      request.subscribe({
+       this.userRegisterService.registrarUsuario(data).subscribe({
         next: (res) => {
           console.log('Sucesso', res);
 
@@ -102,23 +83,24 @@ export class UserRegister implements OnInit {
             this.router.navigate(['/']);
           }, 2000);
         },
-        error: (err) => {
+        error: (errInvalid) => {
           this.isSubmitting = false;
-          const backendMessage = err.error?.message || '';
 
-          if (backendMessage.toLowerCase().includes('nome') || backendMessage.toLowerCase().includes('usuario')) {
-            this.form.get('usuario')?.setErrors({ cadastroInvalido: true })
-            this.usuarioDuplicadoMessage = backendMessage || 'Este nome de usuário já está em uso.';
-          } else if (backendMessage.toLowerCase().includes('cpf')) {
-            this.form.get('cpf')?.setErrors({ cadastroInvalido: true})
-            this.cpfDuplicadoMessage = backendMessage || 'Este CPF já está cadastrado.';
+          if (errInvalid.campo === 'usuario') {
+            this.form.get('usuario')?.setErrors({ cadastroInvalido: true });
+            this.usuarioDuplicadoMessage = errInvalid.mensagem;
+          } else if (errInvalid.campo === 'cpf') {
+            this.form.get('cpf')?.setErrors({ cadastroInvalido: true});
+            this.cpfDuplicadoMessage = errInvalid.mensagem;
           } else {
-            console.error('Erro desconhecido do servidor:', err);
+            console.error('Erro desconhecido do servidor:', errInvalid);
           }
 
           this.cdr.detectChanges();
-          console.log('Erro:', err.error)
         }
       });
   }
 }
+
+//private platformId = inject(PLATFORM_ID);
+//private zone = inject(NgZone)
