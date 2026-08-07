@@ -1,8 +1,8 @@
 import { Component, OnInit, PLATFORM_ID, inject, ChangeDetectorRef } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { InterfaceUser } from './interface-user';
 import { CommonModule } from '@angular/common';
+import { ConsultUserService } from '../../../../services/consult_user/consult-user.service';
 
 @Component({
   selector: 'app-list-user',
@@ -14,10 +14,10 @@ export class ListUser implements OnInit {
   usuarios: InterfaceUser[] = [];
   carregando: boolean = true;
 
+  private consultUserSerivce = inject(ConsultUserService)
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
 
-  constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -31,7 +31,7 @@ export class ListUser implements OnInit {
   listarUsuarios(): void {
     this.carregando = true;
 
-    this.http.get<InterfaceUser[]>('http://localhost:8080/api/usuarios')
+    this.consultUserSerivce.listar()
       .subscribe({
         next: (dados) => {
           this.usuarios = dados;

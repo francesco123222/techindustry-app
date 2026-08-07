@@ -24,22 +24,22 @@
 
 
   <!-- Feedback de Carregamento -->
-  @if (carregando) {
+  @if (carregando()) {
     <div class="info-message">
       <p>Buscando especificações técnicas no servidor...</p>
     </div>
   }
 
   <!-- Feedback de Erro / Não Encontrado -->
-  @if (mensagemErro) {
+  @if (mensagemErro()) {
     <div class="error-message">
-      {{ mensagemErro }}
+      {{ mensagemErro() }}
     </div>
   }
 
   <!-- Exibição Completa do ComponenteResponse -->
-  @for (item of componenteEncontrado; track item.id) {
-    @if (!carregando) {
+  @for (item of componentesEncontrados(); track item.id) {
+    @if (!carregando()) {
       <div class="result-card">
         <div class="card-header">
           <h3>{{ item.nome }}</h3>

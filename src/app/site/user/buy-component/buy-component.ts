@@ -1,12 +1,10 @@
-import { afterNextRender, AfterViewInit, ChangeDetectorRef, Component, inject, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, PLATFORM_ID } from '@angular/core';
 import { inicializarMovimento } from './move.js';
 import { AuthService } from '../../../services/auth.service';
 import { OrderService } from '../../../services/order/order.service.js';
-import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { InterfaceComponent } from '../register-component/interface-component';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ConsultComponentService } from '../../../services/consult_component/consult-component.service.js';
 
 @Component({
   selector: 'app-buy-component',
@@ -16,11 +14,9 @@ import { FormsModule } from '@angular/forms';
 })
 export class BuyComponent {
  public authService = inject(AuthService);
- private orderService = inject(OrderService);
- private http = inject(HttpClient);
+ private orderService = inject(OrderService)
+ private consultComponentService = inject(ConsultComponentService);
  private cdr = inject(ChangeDetectorRef);
- private router = inject(Router);
- private platformId = inject(PLATFORM_ID);
 
  nomeBusca: string = '';
  componenteEncontrado: any[] = []
@@ -45,7 +41,7 @@ aoClicarContainer(event: MouseEvent): void {
   this.componenteEncontrado = [];
   this.cdr.detectChanges();
 
-  this.http.get<InterfaceComponent[]>(`http://localhost:8080/api/componentes`)
+  this.consultComponentService.listar()
     .subscribe({
       next: (resultado) => {
         setTimeout(() => {
@@ -91,7 +87,7 @@ aoClicarContainer(event: MouseEvent): void {
     this.componenteEncontrado = [];
     this.cdr.detectChanges();
 
-    this.http.get<InterfaceComponent[]>(`http://localhost:8080/api/componentes/buscar?nome=${this.nomeBusca}`)
+    this.consultComponentService.buscar(this.nomeBusca)
       .subscribe({
         next: (resultado) => {
           setTimeout(() => {
@@ -244,3 +240,5 @@ aoClicarContainer(event: MouseEvent): void {
     }
   }
 
+ //private router = inject(Router);
+ //private platformId = inject(PLATFORM_ID);

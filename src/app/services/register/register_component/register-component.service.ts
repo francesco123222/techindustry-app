@@ -5,7 +5,7 @@ import { InterfaceComponent } from '../../../site/user/register-component/interf
 @Injectable({
   providedIn: 'root',
 })
-export class ComponentService {
+export class RegisterComponentService {
   private http = inject(HttpClient);
   private readonly API_URL = 'http://localhost:8080/api';
 

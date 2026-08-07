@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { InterfaceUserLogin } from './../../site/user/login/interface-userlogin';
+import { InterfaceUserLogin } from '../../../site/user/login/interface-userlogin';
 import { catchError, throwError } from 'rxjs';
 
 @Injectable({
@@ -20,14 +20,14 @@ export class UserLoginService {
             tipo: 'semPermissao',
             mensagem: 'Acesso negado. Esta área é restrita para usuários.'
           };
-        } else if (err.status === 401 || err.status === 40) {
+        } else if (err.status === 401 || err.status === 400) {
           erroFormatado = {
             tipo: 'loginInvalido',
             mensagem: 'Usuário ou senha inválidos.'
           }
         }
 
-        return throwError(() => erroFormatado)
+        return throwError(() => erroFormatado);
       })
     );
   }

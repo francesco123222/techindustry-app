@@ -4,7 +4,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router'
 import { InterfaceComponent } from './interface-component';
 import { AuthService } from '../../../services/auth.service';
-import { ComponentService } from '../../../services/register/component/component.service';
+import { RegisterComponentService } from '../../../services/register/register_component/register-component.service';
 
 @Component({
   selector: 'app-register-component',
@@ -15,7 +15,7 @@ import { ComponentService } from '../../../services/register/component/component
 })
 export class RegisterComponent implements OnInit {
   authService = inject(AuthService);
-  private componentService = inject(ComponentService);
+  private registerComponentService = inject(RegisterComponentService);
   private platformId = inject(PLATFORM_ID);
   private cdr = inject(ChangeDetectorRef);
   private fb = inject(FormBuilder);
@@ -54,7 +54,7 @@ export class RegisterComponent implements OnInit {
   private atualizarFiltroTipo(area: string, manterValor: boolean = false) : void {
     const campoTipo = this.form.get('typeComponent');
 
-    const listaTipos = this.componentService.tiposPorArea[area];
+    const listaTipos = this.registerComponentService.tiposPorArea[area];
 
     if (area && listaTipos) {
       this.tiposFiltrados = listaTipos;
@@ -88,8 +88,8 @@ export class RegisterComponent implements OnInit {
     const data = this.form.getRawValue() as InterfaceComponent;
 
     const request = this.isEdicao
-      ? this.componentService.atualizar(data)
-      : this.componentService.cadastrar(data);
+      ? this.registerComponentService.atualizar(data)
+      : this.registerComponentService.cadastrar(data);
 
       request.subscribe({
         next: (res) => {

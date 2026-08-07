@@ -1,5 +1,5 @@
 import { MaskService } from './../../../services/mask_service/mask.service';
-import { UserRegisterService } from '../../../services/register/user_register/user-register.service';
+import { UserRegisterService } from '../../../services/register/register_user/register-user.service';
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { cpfValido } from './cpf.validator';

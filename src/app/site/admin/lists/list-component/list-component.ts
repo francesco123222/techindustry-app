@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit, afterNextRender } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { InterfaceComponent } from '../../../user/register-component/interface-component';
 import { CommonModule } from '@angular/common';
+import { ConsultComponentService } from '../../../../services/consult_component/consult-component.service';
 
 @Component({
   selector: 'app-list-component',
@@ -14,7 +14,7 @@ export class ListComponent {
   carregando: boolean = true;
 
   constructor(
-    private http: HttpClient,
+    private consultComponentService: ConsultComponentService,
     private cdr: ChangeDetectorRef
   ) {
 
@@ -26,7 +26,7 @@ export class ListComponent {
   listarComponentes(): void {
     this.carregando = true;
 
-    this.http.get<InterfaceComponent[]>('http://localhost:8080/api/componentes')
+    this.consultComponentService.listar()
       .subscribe({
         next: (dados) => {
           this.componentes = dados;

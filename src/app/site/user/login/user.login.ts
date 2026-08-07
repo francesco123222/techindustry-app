@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
 import { Router } from '@angular/router'
 import { InterfaceUserLogin } from './interface-userlogin';
-import { UserLoginService } from '../../../services/user_login/user-login.service';
+import { UserLoginService } from '../../../services/login/login_user/login-user.service';
 
 @Component({
   selector: 'app-login',
