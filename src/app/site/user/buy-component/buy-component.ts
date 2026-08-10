@@ -1,27 +1,96 @@
-import { ChangeDetectorRef, Component, inject, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, OnDestroy, OnInit, } from '@angular/core';
 import { inicializarMovimento } from './move.js';
 import { AuthService } from '../../../services/auth.service';
 import { OrderService } from '../../../services/order/order.service.js';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { combineLatest, debounceTime, distinctUntilChanged, switchMap, Subject, takeUntil } from 'rxjs';
+import { comparar } from './compare-component.js';
 import { ConsultComponentService } from '../../../services/consult_component/consult-component.service.js';
+import { InterfaceComponent } from './../register-component/interface-component';
 
 @Component({
   selector: 'app-buy-component',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './buy-component.html',
   styleUrl: './buy-component.css',
 })
-export class BuyComponent {
- public authService = inject(AuthService);
- private orderService = inject(OrderService)
- private consultComponentService = inject(ConsultComponentService);
- private cdr = inject(ChangeDetectorRef);
+export class BuyComponent implements OnInit, OnDestroy {
+  campoBusca1 = new FormControl('');
+  campoBusca2 = new FormControl('');
+  resultados: InterfaceComponent[] = [];
 
- nomeBusca: string = '';
- componenteEncontrado: any[] = []
- carregando: boolean = false;
- mensagemErro: string = '';
+  mostrarInput: boolean = false;
+  private destruir$ = new Subject<void>();
+
+  public authService = inject(AuthService);
+  private orderService = inject(OrderService)
+  private cdr = inject(ChangeDetectorRef);
+
+  nomeBusca: string = '';
+  componenteEncontrado: any[] = []
+  carregando: boolean = false;
+  textoComponente1: string = '';
+  textoComponente2: string = '';
+  mensagemErro: string = '';
+
+  constructor(private consultComponentService: ConsultComponentService) {}
+
+  compararComponente(): void {
+    this.mostrarInput = !this.mostrarInput;
+  }
+
+  realizarComparacao(): void {
+    const valor1 = this.campoBusca1.value || '';
+    const valor2 = this.campoBusca2.value || '';
+
+    this.carregando = true;
+    this.mensagemErro = '';
+    this.cdr.detectChanges();
+
+    this.consultComponentService.comparar(valor1, valor2).pipe(
+      takeUntil(this.destruir$)
+    ).subscribe({
+      next: (resultado) => {
+        this.resultados = resultado;
+        this.carregando = false;
+        this.cdr.detectChanges();
+      },
+      error: (erro) => {
+        console.error('Erro ao comparar no clique do botão:', erro);
+        this.carregando = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  ngOnInit(): void {
+    combineLatest([
+      this.campoBusca1.valueChanges,
+      this.campoBusca2.valueChanges
+    ]).pipe(
+      debounceTime(300),
+      distinctUntilChanged((anterior, atual) => {
+        return anterior[0] === atual[0] && anterior[1] === atual[1];
+      }),
+      switchMap(([valor1, valor2]) => {
+        return this.consultComponentService.comparar(valor1 || '', valor2 || '');
+      })
+    ).subscribe({
+      next: (resultado) => {
+        this.resultados = resultado;
+        this.cdr.detectChanges();
+      },
+      error: (erro) => {
+        console.error('Erro ao comparar campos:', erro);
+      }
+    })
+  }
+
+  ngOnDestroy(): void {
+    this.destruir$.next();
+    this.destruir$.complete();
+  }
 
 aoClicarContainer(event: MouseEvent): void {
   const alvo = event.target as HTMLElement;

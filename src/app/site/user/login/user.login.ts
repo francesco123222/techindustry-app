@@ -71,7 +71,9 @@ export class UserLogin implements OnInit {
           }
 
           this.authService.setIdUsuario(res.id);
+
           this.authService.setUsuario(res.usuario);
+
           this.authService.simulatedLoginAsUser();
 
           this.isSubmitting = false;

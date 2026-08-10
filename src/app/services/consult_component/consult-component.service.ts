@@ -18,6 +18,10 @@ export class ConsultComponentService {
     return this.http.get<InterfaceComponent[]>(`${this.BASE_URL}/componentes/buscar?nome=${nome}`);
   }
 
+  comparar(componente1: string, componente2: string): Observable<InterfaceComponent[]> {
+    return this.http.get<InterfaceComponent[]>(`${this.BASE_URL}/componentes/buscar?nome=${componente1}&nome=${componente2}`)
+  }
+
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.BASE_URL}/deletar/${id}`);
   }

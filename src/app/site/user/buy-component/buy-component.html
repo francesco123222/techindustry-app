@@ -26,6 +26,53 @@
   </div>
 </div>
 
+<div class="compare-box">
+  <div class="button-row">
+    <button (click)="compararComponente()">Comparar Componentes Disponíveis</button>
+  </div>
+
+  @if (mostrarInput) {
+    <div>
+      <input type="text" required name="comp1" [formControl]="campoBusca1" placeholder="Componente 1...">
+    </div>
+    <div>
+      <input type="text" required name ="comp2" [formControl]="campoBusca2" placeholder="Componente 2...">
+    </div>
+    <div class="compare-button">
+      <button (click)="realizarComparacao()">Comparar</button>
+    </div>
+  }
+
+
+</div>
+
+@if (resultados.length > 0) {
+    <!-- 1. Trocado para display: grid com duas colunas de tamanhos iguais (1fr 1fr) -->
+    <div class="comparison-result-list">
+      @for (item of resultados; track item.id) {
+        <div class="comparison-result-card" style="position: relative;">
+          <div class="comparison-card-header">
+            <h3>{{ item.nome }}</h3>
+          </div>
+
+          <div class="card-body">
+            <div class="description-section">
+              <span class="label">Descrição Detalhada:</span>
+              <p class="description-text" style="margin-top: -5px;">
+                {{ item.descricao }}</p>
+            </div>
+          </div>
+            <span class="comparison-component-id" style="position: absolute;">
+              ID: #{{ item.id }}</span>
+          </div>
+
+      }
+    </div>
+  }
+  @else if (mostrarInput && componenteEncontrado.length === 0 && (campoBusca1.value || campoBusca2.value)) {
+    <p>Nenhum componente encontrado para esta combinação.</p>
+  }
+
 @if (carregando) {
   <div class="info-message">
     <p>Buscando produtos no servidor...</p>
@@ -90,7 +137,6 @@
   </div>
   }
 }
-</div>
 
 @if (componenteEncontrado && componenteEncontrado.length > 0) {
   <div class="checkout-footer" (mousedown)="aoClicarContainer($event)">
@@ -109,5 +155,7 @@
 
   </div>
 }
+
+</div>
 
 </main>

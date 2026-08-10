@@ -41,6 +41,10 @@
   text-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
 }
 
+.admin-name {
+  margin-top: -5px;
+}
+
 /* SUBTÍTULO */
 .subtitle {
   font-size: 1.1rem;
