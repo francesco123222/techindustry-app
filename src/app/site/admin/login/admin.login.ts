@@ -69,7 +69,7 @@ export class AdminLogin implements OnInit {
             localStorage.setItem('token', res.token);
           }
 
-          this.authService.setUsuario(res.usuario + "!")
+          this.authService.setUsuario(res.usuario)
 
           this.authService.simulatedLoginAsAdmin();
 

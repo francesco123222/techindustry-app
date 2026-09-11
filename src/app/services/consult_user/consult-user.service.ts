@@ -8,7 +8,7 @@ import { InterfaceUser } from '../../site/admin/lists/list-user/interface-user';
 })
 export class ConsultUserService {
   private http = inject(HttpClient);
-  private readonly BASE_URL = 'http://localhost:8080/api/usuarios';
+  private readonly BASE_URL = 'http://localhost:8080/api/listar_usuarios';
 
   listar(): Observable<InterfaceUser[]> {
     return this.http.get<InterfaceUser[]>(`${this.BASE_URL}`)
