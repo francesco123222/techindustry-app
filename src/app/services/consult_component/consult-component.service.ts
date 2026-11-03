@@ -11,7 +11,7 @@ export class ConsultComponentService {
   private readonly BASE_URL = 'http://localhost:8080/api';
 
   listar(): Observable<InterfaceComponent[]> {
-    return this.http.get<InterfaceComponent[]>(`${this.BASE_URL}/componentes`);
+    return this.http.get<InterfaceComponent[]>(`${this.BASE_URL}/listar_componentes`);
   }
 
   buscar(nome: string): Observable<InterfaceComponent[]> {

@@ -8,7 +8,7 @@ import { catchError, throwError } from 'rxjs';
 })
 export class UserRegisterService {
   private http = inject(HttpClient);
-  private URL_API = 'http://localhost:8080/api/cadastrar-usuario';
+  private URL_API = 'http://localhost:8080/api/cadastrar_usuario';
 
   registrarUsuario(userData: InterfaceUserRegister){
     return this.http.post(this.URL_API, userData).pipe(
