@@ -1,0 +1,237 @@
+<main class="container">
+  <!-- 1. MENU DE SELEÇÃO -->
+  @if (viewMode === 'MENU') {
+    <header class="order-header">
+      <div>
+        <span class="order-label">Tech Industry</span>
+        <h1>Acompanhar Pedidos</h1>
+        <p class="order-date">Selecione uma das opções abaixo para continuar:</p>
+      </div>
+    </header>
+
+    <div class="menu-selection-grid">
+      <!-- Opção 1: Ver Pedidos em Andamento -->
+      <button type="button" class="card menu-option-card" (click)="abrirPedidosEmAndamento()">
+        <span class="menu-icon">📦</span>
+        <div class="menu-option-text">
+          <strong>VER PEDIDOS</strong>
+          <span class="muted">
+            @if (isLoading) {
+              Carregando pedidos...
+            } @else {
+              Acompanhar pedidos em andamento ({{ pedidosEmAndamento.length }})
+            }
+          </span>
+        </div>
+        <span class="menu-arrow">→</span>
+      </button>
+
+      <!-- Opção 2: Histórico de Pedidos Entregues -->
+      <button type="button" class="card menu-option-card" (click)="abrirHistorico()">
+        <span class="menu-icon">✅</span>
+        <div class="menu-option-text">
+          <strong>HISTÓRICO DE PEDIDOS ENTREGUES</strong>
+          <span class="muted">
+            Consultar solicitações concluídas ({{ pedidosHistorico.length }})
+          </span>
+        </div>
+        <span class="menu-arrow">→</span>
+      </button>
+
+      <!-- Opção 3: Voltar -->
+      <button type="button" class="card menu-option-card menu-back-card" (click)="voltarParaHome()">
+        <span class="menu-icon">↩️</span>
+        <div class="menu-option-text">
+          <strong>VOLTAR</strong>
+          <span class="muted">Retornar ao painel principal</span>
+        </div>
+      </button>
+    </div>
+  }
+
+  <!-- 2. LISTA (EM ANDAMENTO OU HISTÓRICO) -->
+  @if (viewMode === 'LIST_ACTIVE' || viewMode === 'LIST_HISTORY') {
+    <header class="order-header">
+      <div class="header-left">
+        <button type="button" class="btn-back" (click)="voltarParaMenu()">
+          ← Voltar ao Menu
+        </button>
+        <div>
+          <span class="order-label">Acompanhamento</span>
+          <h1>{{ viewMode === 'LIST_HISTORY' ? 'Histórico de Pedidos Entregues' : 'Pedidos em Andamento' }}</h1>
+          <p class="order-date">Clique em um pedido para visualizar os detalhes</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="orders-menu-list">
+      @for (item of listaAtual; track item.id) {
+        <div class="card order-summary-card" (click)="selecionarPedido(item)">
+          <div>
+            <span class="order-label">{{ item.numeroPedido }} • Prioridade {{ item.prioridade }}</span>
+            <h3 style="margin: 0.25rem 0;">{{ item.titulo }}</h3>
+            <span class="muted">
+              @if (item.status === 'ENTREGUE') {
+                Entregue em: {{ item.entregaEm || item.atualizadoEm }}
+              } @else {
+                Previsão: {{ item.entregaEstimada || 'A definir' }}
+              }
+            </span>
+          </div>
+
+          <div class="header-actions">
+            <span
+              class="badge"
+              [class.badge-delivered]="item.status === 'ENTREGUE'"
+              [class.badge-canceled]="item.status === 'CANCELADO'"
+              [class.badge-transit]="item.status !== 'ENTREGUE' && item.status !== 'CANCELADO'">
+              {{ getStatusLabel(item.status) }}
+            </span>
+            <span class="muted">Abrir →</span>
+          </div>
+        </div>
+      } @empty {
+        @if (!isLoading) {
+          <div class="card">
+            <p class="muted">
+              {{ viewMode === 'LIST_HISTORY' ? 'Nenhum pedido concluído no histórico.' : 'Nenhum pedido em andamento no momento.' }}
+            </p>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  <!-- 3. DETALHES DO PEDIDO SELECIONADO -->
+  @if (viewMode === 'DETAILS' && selectedOrder) {
+    <header class="order-header">
+      <div class="header-left">
+        <button type="button" class="btn-back" (click)="voltarParaLista()">
+          ← Voltar para Lista
+        </button>
+        <div>
+          <span class="order-label">Pedido</span>
+          <h1>{{ selectedOrder.numeroPedido }}</h1>
+          <p class="order-date">Realizado em {{ selectedOrder.criadoEm }}</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span
+          class="badge"
+          [class.badge-delivered]="selectedOrder.status === 'ENTREGUE'"
+          [class.badge-canceled]="isCanceled"
+          [class.badge-transit]="selectedOrder.status !== 'ENTREGUE' && !isCanceled">
+          {{ getStatusLabel(selectedOrder.status) }}
+        </span>
+        @if (selectedOrder.status !== 'ENTREGUE' && !isCanceled) {
+          <button type="button" class="btn-secondary" (click)="avancarEtapa()">
+            ⏩ Avançar Etapa
+          </button>
+        }
+      </div>
+    </header>
+
+    <section class="card progress-card">
+      <div class="delivery-estimate">
+        <div>
+          <span class="muted">Previsão de entrega</span>
+          <h2 [class.text-canceled]="isCanceled">
+            {{ isCanceled ? 'Pedido Cancelado' : (selectedOrder.entregaEstimada || 'Aguardando previsão') }}
+          </h2>
+        </div>
+        <div class="courier-info">
+          <span>🚚</span>
+          <div>
+            <strong>{{ selectedOrder.atribuidoPorNome || 'Transportadora' }}</strong>
+            <span class="muted">Cód: {{ selectedOrder.codigoRastreio || 'Não informado' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stepper-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" [class.fill-canceled]="isCanceled" [style.width]="progressWidth"></div>
+        </div>
+
+        <div class="stepper-steps">
+          <div class="step" [class.completed]="currentStepIndex > 0" [class.active]="currentStepIndex === 0">
+            <div class="step-circle">{{ currentStepIndex >= 0 ? '✓' : '✕' }}</div>
+            <span class="step-title">Confirmado</span>
+            <span class="step-time">{{ selectedOrder.criadoEm }}</span>
+          </div>
+
+          <div class="step" [class.completed]="currentStepIndex > 1" [class.active]="currentStepIndex === 1">
+            <div class="step-circle">{{ currentStepIndex > 1 ? '✓' : '📦' }}</div>
+            <span class="step-title">Em Separação</span>
+            <span class="step-time">{{ currentStepIndex >= 1 ? 'Concluído' : 'Aguardando' }}</span>
+          </div>
+
+          <div class="step" [class.completed]="currentStepIndex > 2" [class.active]="currentStepIndex === 2">
+            <div class="step-circle">{{ currentStepIndex > 2 ? '✓' : '🚚' }}</div>
+            <span class="step-title">Em Trânsito</span>
+            <span class="step-time">{{ currentStepIndex >= 2 ? selectedOrder.atualizadoEm : 'Aguardando' }}</span>
+          </div>
+
+          <div class="step" [class.completed]="currentStepIndex === 3" [class.active]="currentStepIndex === 3">
+            <div class="step-circle">{{ currentStepIndex === 3 ? '✓' : '🏠' }}</div>
+            <span class="step-title">Entregue</span>
+            <span class="step-time">{{ selectedOrder.entregaEm || 'Previsto' }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="details-grid">
+      <section class="card">
+        <h3>Histórico e Descrição</h3>
+        <ul class="timeline">
+          <li class="timeline-item latest">
+            <span class="timeline-dot"></span>
+            <div class="timeline-title">{{ selectedOrder.titulo }}</div>
+            <div class="timeline-desc">{{ selectedOrder.descricao || 'Sem descrição adicional.' }}</div>
+            <span class="timeline-date">Atualizado em {{ selectedOrder.atualizadoEm }}</span>
+          </li>
+          @if (selectedOrder.notas) {
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-title">Observações</div>
+              <div class="timeline-desc">{{ selectedOrder.notas }}</div>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card">
+          <h3>Solicitante</h3>
+          <div class="address-box">
+            <span>👤</span>
+            <p>
+              <strong>{{ selectedOrder.nomeSolicitante }}</strong><br />
+              ID: #{{ selectedOrder.idSolicitante }}
+            </p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Dados da Solicitação</h3>
+          <ul class="items-list">
+            <li class="item-row">
+              <span class="muted">Prioridade</span>
+              <strong>{{ selectedOrder.prioridade }}</strong>
+            </li>
+            <li class="item-row">
+              <span class="muted">Criado em</span>
+              <strong>{{ selectedOrder.criadoEm }}</strong>
+            </li>
+          </ul>
+          <div class="order-total">
+            <span>Status atual</span>
+            <strong>{{ getStatusLabel(selectedOrder.status) }}</strong>
+          </div>
+        </section>
+      </aside>
+    </div>
+  }
+</main>

@@ -9,9 +9,9 @@
     <p class="subtitle">Gestão de Componentes e da Indústria</p>
   </div>
 
-  <div class="menu-grid">
+  <div class="menu-grid-login">
 
-    <!-- CADASTRO DE USUÁRIO -->
+  <!-- CADASTRO DE USUÁRIO -->
     @if (authService.perfilUsuarioAtual() === null) {
       <a routerLink="/registrar" class="menu-card">
         <div class="icon-register"></div>
@@ -33,6 +33,10 @@
     </a>
     }
 
+  </div>
+
+  <div class="menu-grid">
+
     <!-- CADASTRAR COMPONENTE (USER) -->
     @if (authService.perfilUsuarioAtual() === 'USER') {
     <a routerLink="/cadastrar_componente" class="menu-card">
@@ -40,6 +44,17 @@
       <div class="card-info">
         <h3>Cadastrar Componente</h3>
         <p>Registrar novo componente técnico.</p>
+      </div>
+    </a>
+  }
+
+  <!-- ACOMPANHAMENTO DE PEDIDOS -->
+  @if (authService.perfilUsuarioAtual() === 'USER') {
+    <a routerLink="/acompanhar_pedidos" class="menu-card">
+      <div class="icon">📦</div>
+      <div class="card-info">
+        <h3>Acompanhar Pedidos</h3>
+        <p>Acompanhar pedidos em andamento.</p>
       </div>
     </a>
   }

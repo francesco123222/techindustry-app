@@ -9,8 +9,7 @@
     <p class="subtitle">Gestão de Componentes e da Indústria</p>
   </div>
 
-  <div class="menu-grid">
-
+  <div class="menu-grid-logout">
     @if (authService.perfilUsuarioAtual() === null) {
       <a routerLink="/logar-admin" class="menu-card">
         <div class="icon-register"></div>
@@ -20,6 +19,9 @@
         </div>
       </a>
       }
+  </div>
+
+  <div class="menu-grid">
 
       <!-- LISTAGEM DE COMPONENTES (ADMIN) -->
     @if (authService.perfilUsuarioAtual() === 'ADMIN') {
@@ -42,6 +44,18 @@
       </div>
     </a>
   }
+
+    <!-- ACOMPANHAMENTO DE PEDIDOS -->
+  @if (authService.perfilUsuarioAtual() === 'ADMIN') {
+    <a routerLink="/acompanhar_pedidos" class="menu-card">
+      <div class="icon">📦</div>
+      <div class="card-info">
+        <h3>Acompanhar Pedidos</h3>
+        <p>Acompanhar pedidos em andamento.</p>
+      </div>
+    </a>
+  }
+
 
   <!-- CONSULTAR COMPONENTES (ADMIN) -->
     @if (authService.perfilUsuarioAtual() === 'ADMIN') {

@@ -12,6 +12,7 @@ import { ListUser } from './site/admin/lists/list-user/list-user';
 import { HomeAdmin } from './site/home-admin/home-admin';
 import { AdminLogin } from './site/admin/login/admin.login';
 import { BuyComponent } from './site/user/buy-component/buy-component';
+import { OrderTrackComponent } from './site/user/ordertrack/ordertrack';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent},
@@ -22,6 +23,7 @@ export const routes: Routes = [
   { path: 'logar-admin', component: AdminLogin},
   { path: 'cadastrar_componente', component: RegisterComponent, canActivate: [formComponentGuard]},
   { path: 'comprar_componente', component: BuyComponent},
+  { path: 'acompanhar_pedidos', component: OrderTrackComponent},
   { path: 'lista_componentes', component: ListComponent, canActivate: [adminGuard]},
   { path: 'lista_usuarios', component: ListUser, canActivate: [adminGuard]},
   { path: 'consultar_componente', component: ConsultComponent, canActivate: [adminGuard]}

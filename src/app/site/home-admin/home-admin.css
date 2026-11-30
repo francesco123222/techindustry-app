@@ -55,13 +55,29 @@
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Grade de Botões/Cards */
-.menu-grid {
+/*Botão de Logout/Admin */
+.menu-grid-logout {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
   max-width: 600px;
   width: 100%;
+}
+
+/* Grade de Botões/Cards */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+.menu-grid > *:last-child {
+  grid-column: 1 / -1;
+  max-width: 380px;
+  width: 100%;
+  justify-self: center;
 }
 
 .menu-card {
